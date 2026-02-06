@@ -1,0 +1,262 @@
+<mujoco model="xarm7 scene">
+
+  <!-- Load the robot -->
+  <include file="xarm7.xml"/>
+
+  <!-- Camera & scene statistics -->
+  <statistic center="0.2 0 0.4" extent="0.65" meansize="0.08"/>
+
+  <!-- Visual settings -->
+  <visual>
+    <headlight diffuse="0.4 0.4 0.4" ambient="0.5 0.5 0.5"/>
+    <rgba haze="0.3 0.3 0.3 1"/>
+    <global azimuth="150" elevation="-20"/>
+  </visual>
+
+
+
+  <!-- Assets -->
+  <asset>
+    <texture
+        name="grid"
+        type="2d"
+        builtin="checker"
+        rgb1="0.2 0.3 0.4"
+        rgb2="0.1 0.15 0.2"
+        width="512"
+        height="512"
+        mark="cross"
+        markrgb="0.8 0.8 0.8"/>
+    <material
+        name="grid"
+        texture="grid"
+        texrepeat="1 1"
+        texuniform="true"/>
+  </asset>
+
+  <!-- World -->
+  <worldbody>
+
+    <!-- Lighting -->
+    <light pos="0 0 5"/>
+
+    <!-- Third-person camera -->
+    <camera
+        name="third_person"
+        pos="2.5 -2.5 1.2"
+        quat="0.8776 0.2372 0.4395 -0.0460"
+        fovy="60"/>
+
+    
+    <!-- Ceiling -->
+    <geom
+        name="ceiling"
+        type="plane"
+        pos="2 2 2"
+        quat="1 0 0 0"
+        size="6 6 0.01"
+        rgba="0.96 0.96 0.94 1"
+        contype="0"
+        conaffinity="0"/>
+
+    <!-- ===================== -->
+    <!-- Wall 1 (Y axis)       -->
+    <!-- ===================== -->
+
+    <geom
+        name="wall_1_a"
+        type="plane"
+        pos="2 2 2"
+        quat="0.7071 0 0 0.7071"
+        size="6 6 0.01"
+        rgba="0.95 0.94 0.85 1"
+        contype="0"
+        conaffinity="0"/>
+
+    <geom
+        name="wall_1_b"
+        type="plane"
+        pos="2 2 2"
+        quat="0.7071 0 0 -0.7071"
+        size="6 6 0.01"
+        rgba="0.95 0.94 0.85 1"
+        contype="0"
+        conaffinity="0"/>
+
+
+    <!-- ===================== -->
+    <!-- Wall 2 (X axis)       -->
+    <!-- ===================== -->
+
+    <geom
+        name="wall_2_a"
+        type="plane"
+        pos="2 2 2"
+        quat="0.7071 0.7071 0 0"
+        size="6 6 0.01"
+        rgba="0.93 0.92 0.88 1"
+        contype="0"
+        conaffinity="0"/>
+
+    <geom
+        name="wall_2_b"
+        type="plane"
+        pos="2 2 2"
+        quat="0.7071 -0.7071 0 0"
+        size="6 6 0.01"
+        rgba="0.93 0.92 0.88 1"
+        contype="0"
+        conaffinity="0"/>
+
+
+    <!-- ===================== -->
+    <!-- Wall 3 (Y axis mirror)-->
+    <!-- ===================== -->
+
+    <geom
+        name="wall_3_a"
+        type="plane"
+        pos="-2 -2 -2"
+        quat="0.7071 0 0 0.7071"
+        size="6 6 0.01"
+        rgba="0.95 0.94 0.85 1"
+        contype="0"
+        conaffinity="0"/>
+
+    <geom
+        name="wall_3_b"
+        type="plane"
+        pos="-2 -2 -2"
+        quat="0.7071 0 0 -0.7071"
+        size="6 6 0.01"
+        rgba="0.95 0.94 0.85 1"
+        contype="0"
+        conaffinity="0"/>
+
+
+    <!-- ===================== -->
+    <!-- Wall 4 (X axis mirror)-->
+    <!-- ===================== -->
+
+    <geom
+        name="wall_4_a"
+        type="plane"
+        pos="-2 -2 -2"
+        quat="0.7071 0.7071 0 0"
+        size="6 6 0.01"
+        rgba="0.93 0.92 0.88 1"
+        contype="0"
+        conaffinity="0"/>
+
+    <geom
+        name="wall_4_b"
+        type="plane"
+        pos="-2 -2 -2"
+        quat="0.7071 -0.7071 0 0"
+        size="6 6 0.01"
+        rgba="0.93 0.92 0.88 1"
+        contype="0"
+        conaffinity="0"/>
+
+    <!-- ===================== -->
+    <!-- Front / Back walls    -->
+    <!-- ===================== -->
+
+    <!-- +X wall -->
+    <geom
+        name="wall_5_a"
+        type="plane"
+        pos="2 0 0"
+        quat="0.7071 0 0.7071 0"
+        size="6 6 0.01"
+        rgba="0.93 0.92 0.88 1"
+        contype="0"
+        conaffinity="0"/>
+
+    <!-- -X wall -->
+    <geom
+        name="wall_5_b"
+        type="plane"
+        pos="-2 0 0"
+        quat="0.7071 0 -0.7071 0"
+        size="6 6 0.01"
+        rgba="0.93 0.92 0.88 1"
+        contype="0"
+        conaffinity="0"/>
+
+
+    
+
+    
+
+
+    
+
+
+    
+
+
+
+
+    <!-- Floor -->
+    <geom
+        name="floor"
+        type="plane"
+        size="1 1 0.01"
+        material="grid"/>
+
+    <geom
+        name="table_visual"
+        type="box"
+        pos="0 0 0.06"
+        size="0.2 0.2 0.06"
+        rgba="0.7 0.7 0.7 1"
+        contype="0"
+        conaffinity="0"/>
+
+
+    <!-- Mocap target -->
+    <!-- <body
+        name="target"
+        pos="0.5 0 0.5"
+        quat="0 1 0 0"
+        mocap="true">
+      <geom
+          type="box"
+          size="0.05 0.05 0.05"
+          contype="0"
+          conaffinity="0"
+          rgba="0.6 0.3 0.3 0.2"/>
+    </body> -->
+
+
+    <body
+        name="cube_object"
+        pos="0.4 0.3 0.20">
+
+        <!-- Red cube (replaces bottle) -->
+        <geom
+            name="red_cube"
+            type="box"
+            size="0.05 0.05 0.05"
+            rgba="0.9 0.1 0.1 1"
+            contype="1"
+            conaffinity="1"
+            density="1000"/>
+
+        <!-- Stand (unchanged) -->
+        <geom
+            name="bottle_stand"
+            type="box"
+            pos="0 0 -0.14"
+            size="0.07 0.09 0.11"
+            rgba="0.85 0.85 0.85 1"
+            contype="1"
+            conaffinity="1"/>
+    </body>
+
+
+
+
+  </worldbody>
+</mujoco>
