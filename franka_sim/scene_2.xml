@@ -1,0 +1,95 @@
+<mujoco model="franka_panda v200">
+    <!-- =================================================
+        Franka Panda (MuJoCo v2.0)
+    ================================================= -->
+
+    <include file="assets/basic_scene.xml"/>
+    <include file="assets/assets.xml"/>
+    <include file="assets/gripper_assets.xml"/>
+    <compiler meshdir=""/>
+
+    <!-- =================================================
+         Grasp weld (disabled by default)
+         NOTE:
+         - weld is BODY <-> BODY (NOT site)
+         - body2 MUST be the EE body that owns end_effector site
+    ================================================= -->
+    <equality>
+        <weld
+            name="cube_grasp"
+            body1="cube_object"
+            body2="panda0_link7"
+            solref="0.02 1"
+            solimp="0.9 0.95 0.001"
+            active="false"/>
+    </equality>
+
+    <worldbody>
+
+        <!-- ========================= -->
+        <!-- Robot Stand -->
+        <!-- ========================= -->
+        <body name="robot_stand" pos="0 0 0.01">
+            <geom
+                type="box"
+                size="0.25 0.25 0.01"
+                rgba="1 1 1 1"/>
+
+            <body name="robot_base" pos="0 0 0.01">
+                <include file="assets/chain0.xml"/>
+            </body>
+        </body>
+
+        <!-- ========================= -->
+        <!-- Shared Object Stand (LOWER & CLOSER) -->
+        <!-- ========================= -->
+        <!-- Stand center Z = 0.18, half-height = 0.12 -->
+        <!-- Stand top surface Z = 0.18 + 0.12 = 0.30 -->
+        <body name="object_stand" pos="0.45 0.0 0.18">
+            <geom
+                type="box"
+                size="0.25 0.25 0.12"
+                rgba="1 1 1 1"/>
+
+            <!-- ========================= -->
+            <!-- Cube (ON TOP OF STAND) -->
+            <!-- Cube half-size = 0.015 -->
+            <!-- z_rel = 0.12 + 0.015 = 0.135 -->
+            <!-- ========================= -->
+            <body name="cube_object" pos="0.1 0 0.135">
+                <geom
+                    type="box"
+                    size="0.015 0.015 0.015"
+                    rgba="1 0 0 1"/>
+            </body>
+
+            <!-- ========================= -->
+            <!-- Bottle (ON TOP OF STAND) -->
+            <!-- Bottle half-height = 0.12 -->
+            <!-- z_rel = 0.12 + 0.12 = 0.24 -->
+            <!-- ========================= -->
+            <body name="bottle_object" pos="0.0 0.15 0.24">
+                <geom
+                    type="cylinder"
+                    size="0.03 0.12"
+                    rgba="0.2 0.4 0.9 1"/>
+                <geom
+                    type="cylinder"
+                    pos="0 0 0.13"
+                    size="0.018 0.02"
+                    rgba="0.9 0.9 0.9 1"/>
+            </body>
+
+        </body>
+
+    </worldbody>
+
+
+
+    <!-- Arm: velocity -->
+    <include file="assets/teleop_arm_actuator.xml"/>
+
+    <!-- Gripper: position -->
+    <include file="assets/teleop_actuator.xml"/>
+
+</mujoco>

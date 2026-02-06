@@ -1,0 +1,17 @@
+<mujocoinclude>
+    <!-- =================================================
+        Teleoperation / Velocity Actuators for Franka Panda Arm
+        Designed for delta / learned control (e.g. OpenVLA)
+        ================================================= -->
+
+    <actuator>
+        <!-- Arm joints: velocity control -->
+        <velocity name="panda0_joint1_vel" joint="panda0_joint1" kv="1.0" />
+        <velocity name="panda0_joint2_vel" joint="panda0_joint2" kv="1.0" />
+        <velocity name="panda0_joint3_vel" joint="panda0_joint3" kv="1.0" />
+        <velocity name="panda0_joint4_vel" joint="panda0_joint4" kv="1.0" />
+        <velocity name="panda0_joint5_vel" joint="panda0_joint5" kv="1.0" />
+        <velocity name="panda0_joint6_vel" joint="panda0_joint6" kv="1.0" />
+        <velocity name="panda0_joint7_vel" joint="panda0_joint7" kv="1.0" />
+    </actuator>
+</mujocoinclude>
